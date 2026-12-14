@@ -4,7 +4,7 @@ BUILD  = build
 
 all: static dynamic
 
-# 6.1: статическая библиотека
+# 6.1: static library
 static: $(BUILD)/phonebook_static
 
 $(BUILD)/Contacts_static.o: src/Contacts.c | $(BUILD)
@@ -16,7 +16,7 @@ $(BUILD)/libcontacts.a: $(BUILD)/Contacts_static.o
 $(BUILD)/phonebook_static: src/main.c $(BUILD)/libcontacts.a
 	gcc $(CFLAGS) src/main.c $(BUILD)/libcontacts.a -o $@
 
-# 6.2: динамическая библиотека
+# 6.2: dynamic library
 dynamic: $(BUILD)/phonebook_dynamic
 
 $(BUILD)/libcontacts.so: src/Contacts.c | $(BUILD)
